@@ -1,0 +1,35 @@
+# Secrets and local config: never commit keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+auth.json
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# PHP / WordPress
+vendor/
+composer.phar
+*.log
+wp-content/uploads/
+
+# Node
+node_modules/
+npm-debug.log*
+dist/
+build/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Packaged plugin zips
+*.zip
