@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "maestr"
+version = "0.1.0a1"
+description = "Server-side hosted checkout and verified notifications for InstaPay by Maestr"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3 :: Only",
+]
+
+[project.urls]
+Documentation = "https://www.maestr.com/developers/instapay-api/"
+Source = "https://github.com/Maestr-AO/maestr-developers/tree/main/libraries/python"
+Issues = "https://github.com/Maestr-AO/maestr-developers/issues"
+
+[tool.hatch.build.targets.wheel]
+core-metadata-version = "2.4"
+packages = ["src/maestr_checkout"]
+
+[tool.hatch.build.targets.sdist]
+core-metadata-version = "2.4"
+include = ["src", "LICENSE", "README.md", "pyproject.toml"]
