@@ -28,7 +28,7 @@ The [MIT licence](LICENSE) applies to the files here. The Maestr platform code s
 
 ## Start with a simulated purchase
 
-1. [Request access](https://pay.maestr.com/waitlist) if you need a Maestr account. Once you have access, select a Test workspace with InstaPay by Maestr enabled. Use a separate staging store with its email, delivery, tickets and accounting integrations in test mode.
+1. [Create an account](https://pay.maestr.com/signup) with Google and set up a Test workspace, or select an existing Test workspace with InstaPay by Maestr enabled. Use a separate staging store with its email, delivery, tickets and accounting integrations in test mode.
 2. Choose [Postman](postman/README.md) or a [server example](samples/README.md). The Postman and cURL examples use **EGP 125.35**, or **12,535 piastres**. In your own server integration, load the price from the order database.
 3. For a store integration, register a public HTTPS endpoint in Webhooks before creating the payment. Keep its signing secret separate from the API key. Send a test notification and verify its signature. The Postman and cURL examples can check the API without an endpoint.
 4. Create a payment and save its ID and reference with your order before redirecting the buyer. Treat the checkout URL as a private token. In the simulator, choose a test outcome. Never send money during these checks.
@@ -62,7 +62,7 @@ Open an issue in this repository for a reproducible problem with the examples. F
 
 استخدم خدمة **إنستاباي من Maestr** لقبول المدفوعات بالجنيه المصري. ابدأ [بتجربة عملية دفع في Postman](postman/README.md)، ثم اختر [مثالًا يناسب خادمك](samples/README.md). [أكّد الطلب](docs/confirmation.md) بعد التحقق من توقيع الإشعار ومطابقة بيانات الدفع مع الطلب. عودة العميل إلى المتجر وحدها لا تؤكد الدفع.
 
-إذا لم يكن لديك حساب، [اطلب الوصول](https://pay.maestr.com/waitlist?lang=ar). استخدم مساحة عمل في وضع الاختبار. قبل إنشاء دفعة من متجرك، سجّل رابط استقبال الإشعارات عبر HTTPS وتحقّق من توقيع إشعار تجريبي. اختر النتيجة في محاكي الدفع من دون تحويل أي أموال.
+[أنشئ حسابًا](https://pay.maestr.com/signup?lang=ar) باستخدام Google وأنشئ مساحة عمل تجريبية، أو اختر مساحة عمل تجريبية مفعّلًا فيها إنستاباي من Maestr. قبل إنشاء دفعة من متجرك، سجّل رابط استقبال الإشعارات عبر HTTPS وتحقّق من توقيع إشعار تجريبي. اختر النتيجة في محاكي الدفع من دون تحويل أي أموال.
 
 لتثبيت [الإصدار التجريبي لمكتبة Python](https://pypi.org/project/maestr/0.1.0a1/) من PyPI، شغّل الأمر التالي في بيئة افتراضية.
 
