@@ -8,7 +8,21 @@ Install the [Python preview](https://pypi.org/project/maestr/0.1.0a1/) from PyPI
 python -m pip install maestr==0.1.0a1
 ```
 
-Import it as `maestr_checkout`. For now, install the [Node.js](libraries/node/README.md), [PHP](libraries/php/README.md) and [Laravel](libraries/laravel/README.md) previews from this repository.
+Import it as `maestr_checkout`.
+
+[PHP](libraries/php/README.md)
+
+```sh
+composer require maestr/checkout:0.1.0-alpha1
+```
+
+[Laravel](libraries/laravel/README.md)
+
+```sh
+composer require maestr/checkout:0.1.0-alpha1 maestr/laravel:0.1.0-alpha1
+```
+
+For now, install the [Node.js](libraries/node/README.md) preview from this repository.
 
 The [MIT licence](LICENSE) applies to the files here. The Maestr platform code stays private.
 
@@ -56,7 +70,21 @@ Open an issue in this repository for a reproducible problem with the examples. F
 python -m pip install maestr==0.1.0a1
 ```
 
-استخدم الاسم `maestr_checkout` عند استيراد المكتبة. يمكنك حاليًا تثبيت مكتبات [Node.js](libraries/node/README.md) و[PHP](libraries/php/README.md) و[Laravel](libraries/laravel/README.md) من هذا المستودع.
+استخدم الاسم `maestr_checkout` عند استيراد المكتبة.
+
+[PHP](libraries/php/README.md)
+
+```sh
+composer require maestr/checkout:0.1.0-alpha1
+```
+
+[Laravel](libraries/laravel/README.md)
+
+```sh
+composer require maestr/checkout:0.1.0-alpha1 maestr/laravel:0.1.0-alpha1
+```
+
+يمكنك حاليًا تثبيت مكتبة [Node.js](libraries/node/README.md) من هذا المستودع.
 
 كل ما في المستودع متاح بموجب [رخصة MIT](LICENSE). وتبقى شيفرة منصة Maestr خاصة.
 

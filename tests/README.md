@@ -16,7 +16,7 @@ The contract tests check that the Postman environment contains no values, every 
 
 ## Laravel
 
-In a disposable Laravel 12 or 13 application, follow the [local package instructions](../libraries/laravel/README.md). From this repository, run the adapter checks with the full path to the test application’s autoloader.
+In a disposable Laravel 12 or 13 application, follow the [package installation instructions](../libraries/laravel/README.md). From this repository, run the adapter checks with the full path to the test application’s autoloader.
 
 ```sh
 php libraries/laravel/tests/receiver.php /path/to/test-app/vendor/autoload.php

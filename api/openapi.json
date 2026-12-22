@@ -4986,7 +4986,6 @@
             "anyOf": [
               {
                 "enum": [
-                  "cards_mpgs",
                   "instapay",
                   "bank_reference",
                   "card",
@@ -7159,7 +7158,6 @@
               "anyOf": [
                 {
                   "enum": [
-                    "cards_mpgs",
                     "instapay",
                     "bank_reference",
                     "card",
@@ -7851,7 +7849,6 @@
               "anyOf": [
                 {
                   "enum": [
-                    "cards_mpgs",
                     "instapay",
                     "bank_reference",
                     "card",

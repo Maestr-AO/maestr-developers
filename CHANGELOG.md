@@ -8,4 +8,4 @@
 - Checkout examples now stop if a quote expires or the buyer’s total including fees exceeds the InstaPay limit. The libraries recheck the total before returning a checkout link.
 - Added an atomic SQLite fulfillment example and tests for duplicate notifications and queue failures.
 
-The source and libraries use the MIT license. [Python 0.1.0a1](https://pypi.org/project/maestr/0.1.0a1/) is on PyPI. For Node.js, PHP and Laravel, follow the setup steps in the [README](README.md).
+The source and libraries use the MIT license. [Python 0.1.0a1](https://pypi.org/project/maestr/0.1.0a1/) is on PyPI. PHP and Laravel v0.1.0-alpha1 are available on Packagist. The [README](README.md) includes the install commands and Node.js preview instructions.
