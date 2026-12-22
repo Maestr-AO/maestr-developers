@@ -1,0 +1,538 @@
+{
+  "info": {
+    "name": "InstaPay by Maestr · test checkout",
+    "description": "Use Run collection from step 1 with a dedicated test workspace. Running a later step alone is intentionally disabled. Import the blank environment and set maestr_api_key only in its local secret value. Use a new, unique order ID for each purchase. A rerun reuses the order ID. The price is EGP 125.35. No request marks an order paid. Confirm a payment only after a verified signed webhook and an order match. Never share populated environments, response bodies or checkout links. See https://www.maestr.com/developers/instapay-api/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "item": [
+    {
+      "name": "1. Verify test workspace",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://pay.maestr.com/api/v1/merchant",
+        "description": "Check the server environment before trying a purchase. Use a dedicated test account."
+      },
+      "response": [],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const key = pm.environment.get('maestr_api_key');",
+              "function stop(message) {",
+              "  if (pm.execution && pm.execution.setNextRequest) pm.execution.setNextRequest(null);",
+              "  console.warn(message);",
+              "  pm.execution.skipRequest();",
+              "}",
+              "if (typeof key !== 'string' || !/^[!-~]{1,512}$/.test(key)) {",
+              "  stop('Select the test environment and set a local Maestr test key.');",
+              "  throw new Error('Missing or invalid test key.');",
+              "}",
+              "function authorize() {",
+              "  pm.request.headers.upsert({key: 'X-API-Key', value: key});",
+              "}",
+              "pm.variables.unset('maestr_verified_session');",
+              "pm.variables.unset('maestr_enabled');",
+              "pm.variables.unset('maestr_available');",
+              "pm.variables.unset('maestr_quote_expiry');",
+              "pm.variables.unset('maestr_created');",
+              "authorize();"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Verify test workspace response', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.payment_environment).to.eql('test');",
+              "  pm.expect(data.is_active).to.eql(true);",
+              "  pm.expect(data.currency).to.eql('EGP');",
+              "  pm.expect(data.allowed_payment_methods).to.include('instapay');",
+              "  pm.variables.set('maestr_verified_session', pm.environment.get('maestr_api_key'));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Check payment methods",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://pay.maestr.com/api/v1/payment-methods",
+        "description": "Confirm the test workspace can offer InstaPay by Maestr."
+      },
+      "response": [],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const key = pm.environment.get('maestr_api_key');",
+              "function stop(message) {",
+              "  if (pm.execution && pm.execution.setNextRequest) pm.execution.setNextRequest(null);",
+              "  console.warn(message);",
+              "  pm.execution.skipRequest();",
+              "}",
+              "if (typeof key !== 'string' || !/^[!-~]{1,512}$/.test(key)) {",
+              "  stop('Select the test environment and set a local Maestr test key.');",
+              "  throw new Error('Missing or invalid test key.');",
+              "}",
+              "function authorize() {",
+              "  pm.request.headers.upsert({key: 'X-API-Key', value: key});",
+              "}",
+              "// Local only. This value disappears when the collection run ends.",
+              "if (pm.variables.get('maestr_verified_session') !== key) {",
+              "  stop('Run the whole collection from Verify test workspace.');",
+              "  throw new Error('Workspace verification required.');",
+              "}",
+              "authorize();"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Check payment methods response', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.items).to.be.an('array');",
+              "  pm.expect(data.items.some(item => item.id === 'instapay' && item.enabled_for_merchant === true)).to.eql(true);",
+              "  pm.variables.set('maestr_enabled', true);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Check availability",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://pay.maestr.com/api/v1/payment-methods/instapay/availability",
+        "description": "Check the current EGP 125.35 order without creating a payment. Availability can change. If unavailable, use the reasons and next available time before trying again.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 12535,\n  \"currency\": \"EGP\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const key = pm.environment.get('maestr_api_key');",
+              "function stop(message) {",
+              "  if (pm.execution && pm.execution.setNextRequest) pm.execution.setNextRequest(null);",
+              "  console.warn(message);",
+              "  pm.execution.skipRequest();",
+              "}",
+              "if (typeof key !== 'string' || !/^[!-~]{1,512}$/.test(key)) {",
+              "  stop('Select the test environment and set a local Maestr test key.');",
+              "  throw new Error('Missing or invalid test key.');",
+              "}",
+              "function authorize() {",
+              "  pm.request.headers.upsert({key: 'X-API-Key', value: key});",
+              "}",
+              "// Local only. This value disappears when the collection run ends.",
+              "if (pm.variables.get('maestr_verified_session') !== key) {",
+              "  stop('Run the whole collection from Verify test workspace.');",
+              "  throw new Error('Workspace verification required.');",
+              "}",
+              "authorize();"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Check availability response', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.payment_environment).to.eql('test');",
+              "  pm.expect(data.currency).to.eql('EGP');",
+              "  pm.expect(data.principal_amount).to.eql(12535);",
+              "  pm.expect(data.available).to.be.a('boolean');",
+              "  pm.expect(data.reasons).to.be.an('array');",
+              "  if (data.available) {",
+              "    pm.expect(data.method).to.eql('instapay');",
+              "    pm.expect(data.reasons).to.eql([]);",
+              "    pm.expect(Number.isSafeInteger(data.processing_fee_amount) && data.processing_fee_amount >= 0).to.eql(true);",
+              "    pm.expect(data.amount).to.eql(data.principal_amount + data.processing_fee_amount);",
+              "    pm.expect(Number.isSafeInteger(data.max_amount) && data.amount <= Math.min(7000000, data.max_amount)).to.eql(true);",
+              "    pm.expect(typeof data.expires_at === 'string' && Date.parse(data.expires_at) > Date.now()).to.eql(true);",
+              "    pm.variables.set('maestr_quote_expiry', data.expires_at);",
+              "  }",
+              "  pm.variables.set('maestr_available', data.available === true);",
+              "  if (!data.available && pm.execution.setNextRequest) pm.execution.setNextRequest(null);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Create test checkout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "maestr:{{safe_order}}:create:v1"
+          }
+        ],
+        "url": "https://pay.maestr.com/api/v1/payment-intents",
+        "description": "Create a fixed-price test order. Retry without changing anything to reuse the same payment. The checkout_url in the response is private. Open it in a browser and use the test simulator. Never transfer money. The example store return address is reserved. Replace it with your test store before the first run if you want to test a return.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 12535,\n  \"currency\": \"EGP\",\n  \"locale\": \"en\",\n  \"merchant_order_id\": \"{{safe_order}}\",\n  \"payment_methods\": [\n    \"instapay\"\n  ],\n  \"success_url\": \"https://merchant.example/orders/{{safe_order}}\",\n  \"cancel_url\": \"https://merchant.example/orders/{{safe_order}}\",\n  \"description\": \"Sample test order\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const key = pm.environment.get('maestr_api_key');",
+              "function stop(message) {",
+              "  if (pm.execution && pm.execution.setNextRequest) pm.execution.setNextRequest(null);",
+              "  console.warn(message);",
+              "  pm.execution.skipRequest();",
+              "}",
+              "if (typeof key !== 'string' || !/^[!-~]{1,512}$/.test(key)) {",
+              "  stop('Select the test environment and set a local Maestr test key.');",
+              "  throw new Error('Missing or invalid test key.');",
+              "}",
+              "function authorize() {",
+              "  pm.request.headers.upsert({key: 'X-API-Key', value: key});",
+              "}",
+              "// Local only. This value disappears when the collection run ends.",
+              "if (pm.variables.get('maestr_verified_session') !== key) {",
+              "  stop('Run the whole collection from Verify test workspace.');",
+              "  throw new Error('Workspace verification required.');",
+              "}",
+              "if (pm.variables.get('maestr_enabled') !== true || pm.variables.get('maestr_available') !== true || !(Date.parse(pm.variables.get('maestr_quote_expiry')) > Date.now())) {",
+              "  stop('Payment method or availability could not be confirmed.');",
+              "  throw new Error('Checkout is unavailable.');",
+              "}",
+              "let order = pm.environment.get('order_reference');",
+              "if (!order) {",
+              "  order = 'KIT-' + pm.variables.replaceIn('{{$guid}}');",
+              "  pm.environment.set('order_reference', order);",
+              "}",
+              "if (!/^[A-Za-z0-9_-]{3,64}$/.test(order)) stop('Use 3 to 64 letters, numbers, underscores or hyphens in the order reference.');",
+              "pm.variables.set('safe_order', order);",
+              "authorize();"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP status', function () { pm.expect(pm.response.code).to.eql(201); });",
+              "pm.test('Create test checkout response', function () {",
+              "  pm.expect(pm.response.code).to.eql(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.payment_environment).to.eql('test');",
+              "  pm.expect(data.merchant_order_id).to.eql(pm.variables.get('safe_order'));",
+              "  pm.expect(data.currency).to.eql('EGP');",
+              "  pm.expect(data.amount).to.eql(12535);",
+              "  pm.expect(data.payment_methods).to.eql(['instapay']);",
+              "  pm.expect(data.id).to.match(/^[a-f0-9-]{36}$/);",
+              "  if (data.status === 'pending') {",
+              "    const fee = data.processing_fee_amount === undefined ? 0 : data.processing_fee_amount;",
+              "    pm.expect(Number.isSafeInteger(fee) && fee >= 0).to.eql(true);",
+              "    pm.expect(data.amount_charged).to.eql(data.amount + fee);",
+              "    pm.expect(data.amount_charged <= 7000000).to.eql(true);",
+              "    pm.expect(!!data.checkout_url && data.checkout_url.split('?')[0] === 'https://pay.maestr.com/checkout/' + data.id).to.eql(true);",
+              "  }",
+              "  const prior = pm.environment.get('test_payment_id');",
+              "  if (prior && pm.environment.get('last_order') === data.merchant_order_id) pm.expect(data.id).to.eql(prior);",
+              "  pm.environment.set('test_payment_id', data.id);",
+              "  pm.environment.set('last_order', data.merchant_order_id);",
+              "  pm.variables.set('maestr_created', true);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Retrieve the payment",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://pay.maestr.com/api/v1/payment-intents/{{safe_payment_id}}",
+        "description": "Use this after the simulation. A signed success notification is still required for fulfillment."
+      },
+      "response": [],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const key = pm.environment.get('maestr_api_key');",
+              "function stop(message) {",
+              "  if (pm.execution && pm.execution.setNextRequest) pm.execution.setNextRequest(null);",
+              "  console.warn(message);",
+              "  pm.execution.skipRequest();",
+              "}",
+              "if (typeof key !== 'string' || !/^[!-~]{1,512}$/.test(key)) {",
+              "  stop('Select the test environment and set a local Maestr test key.');",
+              "  throw new Error('Missing or invalid test key.');",
+              "}",
+              "function authorize() {",
+              "  pm.request.headers.upsert({key: 'X-API-Key', value: key});",
+              "}",
+              "// Local only. This value disappears when the collection run ends.",
+              "if (pm.variables.get('maestr_verified_session') !== key) {",
+              "  stop('Run the whole collection from Verify test workspace.');",
+              "  throw new Error('Workspace verification required.');",
+              "}",
+              "if (pm.variables.get('maestr_created') !== true) {",
+              "  stop('The test payment was not created in this run.');",
+              "  throw new Error('No test payment.');",
+              "}",
+              "const id = pm.environment.get('test_payment_id');",
+              "if (!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(id || '')) stop('Run Create test checkout first.');",
+              "pm.variables.set('safe_payment_id', id);",
+              "authorize();"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Retrieve the payment response', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.id).to.eql(pm.variables.get('safe_payment_id'));",
+              "  pm.expect(data.merchant_order_id).to.eql(pm.environment.get('last_order'));",
+              "  pm.expect(data.payment_environment).to.eql('test');",
+              "  pm.expect(data.currency).to.eql('EGP');",
+              "  pm.expect(data.amount).to.eql(12535);",
+              "  pm.expect(data.status).to.be.oneOf(['pending','success','failed','canceled','refunded']);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Inspect payment attempts",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://pay.maestr.com/api/v1/payment-intents/{{safe_payment_id}}/attempts",
+        "description": "Look for completed and failed attempts. A new test payment may have an empty list."
+      },
+      "response": [],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const key = pm.environment.get('maestr_api_key');",
+              "function stop(message) {",
+              "  if (pm.execution && pm.execution.setNextRequest) pm.execution.setNextRequest(null);",
+              "  console.warn(message);",
+              "  pm.execution.skipRequest();",
+              "}",
+              "if (typeof key !== 'string' || !/^[!-~]{1,512}$/.test(key)) {",
+              "  stop('Select the test environment and set a local Maestr test key.');",
+              "  throw new Error('Missing or invalid test key.');",
+              "}",
+              "function authorize() {",
+              "  pm.request.headers.upsert({key: 'X-API-Key', value: key});",
+              "}",
+              "// Local only. This value disappears when the collection run ends.",
+              "if (pm.variables.get('maestr_verified_session') !== key) {",
+              "  stop('Run the whole collection from Verify test workspace.');",
+              "  throw new Error('Workspace verification required.');",
+              "}",
+              "if (pm.variables.get('maestr_created') !== true) {",
+              "  stop('The test payment was not created in this run.');",
+              "  throw new Error('No test payment.');",
+              "}",
+              "const id = pm.environment.get('test_payment_id');",
+              "if (!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(id || '')) stop('Run Create test checkout first.');",
+              "pm.variables.set('safe_payment_id', id);",
+              "authorize();"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Inspect payment attempts response', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.items).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Check webhook health",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://pay.maestr.com/api/v1/webhook-deliveries/summary?current_environment_only=true",
+        "description": "Review delivery health in this workspace. Register your HTTPS receiver from the dashboard. A 2xx response does not prove that your store verified and handled the event."
+      },
+      "response": [],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const key = pm.environment.get('maestr_api_key');",
+              "function stop(message) {",
+              "  if (pm.execution && pm.execution.setNextRequest) pm.execution.setNextRequest(null);",
+              "  console.warn(message);",
+              "  pm.execution.skipRequest();",
+              "}",
+              "if (typeof key !== 'string' || !/^[!-~]{1,512}$/.test(key)) {",
+              "  stop('Select the test environment and set a local Maestr test key.');",
+              "  throw new Error('Missing or invalid test key.');",
+              "}",
+              "function authorize() {",
+              "  pm.request.headers.upsert({key: 'X-API-Key', value: key});",
+              "}",
+              "// Local only. This value disappears when the collection run ends.",
+              "if (pm.variables.get('maestr_verified_session') !== key) {",
+              "  stop('Run the whole collection from Verify test workspace.');",
+              "  throw new Error('Workspace verification required.');",
+              "}",
+              "authorize();"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Check webhook health response', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.max_attempts).to.be.a('number');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

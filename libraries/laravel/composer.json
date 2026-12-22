@@ -1,0 +1,16 @@
+{
+    "name": "maestr/laravel",
+    "description": "Laravel container bindings and raw webhook handling for InstaPay by Maestr",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "maestr/checkout": "^0.1@alpha",
+        "illuminate/config": "^12.0 || ^13.0",
+        "illuminate/http": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0"
+    },
+    "autoload": {"psr-4": {"Maestr\\Laravel\\": "src/"}},
+    "extra": {"laravel": {"providers": ["Maestr\\Laravel\\MaestrServiceProvider"]}},
+    "archive": {"exclude": ["/tests", "/vendor", "/composer.lock"]}
+}

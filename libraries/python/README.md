@@ -1,6 +1,12 @@
 # InstaPay by Maestr for Python
 
-This preview supports Python 3.10 and later with no runtime dependencies. Install in a virtual environment. From the repository root, run `python -m pip install ./libraries/python`. For a published preview on PyPI, use `python -m pip install --pre maestr`. The package name is `maestr` and the Python import is `maestr_checkout`.
+This preview supports Python 3.10 and later with no runtime dependencies. Install the [preview from PyPI](https://pypi.org/project/maestr/) in a virtual environment.
+
+```sh
+python -m pip install maestr==0.1.0a1
+```
+
+The package name is `maestr` and the Python import is `maestr_checkout`.
 
 Use test credentials on your server. The example checks whether the payment method is available for EGP 125.35.
 

@@ -33,3 +33,11 @@ venv/
 
 # Packaged plugin zips
 *.zip
+
+# Local tests and package output
+*.sqlite*
+*.tgz
+coverage/
+*.pyo
+/libraries/php/composer.lock
+/libraries/laravel/composer.lock

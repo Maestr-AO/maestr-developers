@@ -4,6 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "maestr"
+authors = [{name = "Maestr", email = "support@maestr.com"}]
 version = "0.1.0a1"
 description = "Server-side hosted checkout and verified notifications for InstaPay by Maestr"
 readme = "README.md"
@@ -17,6 +18,7 @@ classifiers = [
 ]
 
 [project.urls]
+Homepage = "https://www.maestr.com/"
 Documentation = "https://www.maestr.com/developers/instapay-api/"
 Source = "https://github.com/Maestr-AO/maestr-developers/tree/main/libraries/python"
 Issues = "https://github.com/Maestr-AO/maestr-developers/issues"

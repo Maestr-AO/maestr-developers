@@ -1,0 +1,11 @@
+# Changes
+
+## Developer preview
+
+- Added the merchant API snapshot and a Postman collection with seven guided requests.
+- Added Node, PHP, Laravel and Python server integrations, plus a test-only cURL example.
+- Added workspace checks, exact EGP amounts, safe order retries, signed webhook verification and clear handling of uncertain outcomes.
+- Checkout examples now stop if a quote expires or the buyer’s total including fees exceeds the InstaPay limit. The libraries recheck the total before returning a checkout link.
+- Added an atomic SQLite fulfillment example and tests for duplicate notifications and queue failures.
+
+The source and libraries use the MIT license. [Python 0.1.0a1](https://pypi.org/project/maestr/0.1.0a1/) is on PyPI. For Node.js, PHP and Laravel, follow the setup steps in the [README](README.md).

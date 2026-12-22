@@ -1,0 +1,17 @@
+{
+  "name": "@maestr/checkout",
+  "version": "0.1.0-preview.1",
+  "description": "Server-side hosted checkout and verified notifications for InstaPay by Maestr",
+  "author": "Maestr <support@maestr.com>",
+  "homepage": "https://www.maestr.com/",
+  "repository": {"type": "git", "url": "git+https://github.com/Maestr-AO/maestr-developers.git", "directory": "libraries/node"},
+  "publishConfig": {"access": "public", "tag": "preview"},
+  "license": "MIT",
+  "type": "module",
+  "exports": {".": {"types": "./index.d.ts", "import": "./index.js"}},
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": ["index.js", "index.d.ts", "README.md"],
+  "engines": {"node": ">=22"},
+  "scripts": {"test": "node --test test/*.test.js"}
+}
