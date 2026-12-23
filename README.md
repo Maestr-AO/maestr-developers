@@ -25,7 +25,7 @@ composer require maestr/checkout:0.1.0-alpha1 maestr/laravel:0.1.0-alpha1
 [Node.js 22+](libraries/node/README.md) · [npm preview](https://www.npmjs.com/package/@maestr/checkout/v/0.1.0-preview.1)
 
 ```sh
-npm install @maestr/checkout@0.1.0-preview.1
+npm install @maestr/checkout
 ```
 
 The [MIT licence](LICENSE) applies to the files here. The Maestr platform code stays private.
@@ -91,7 +91,7 @@ composer require maestr/checkout:0.1.0-alpha1 maestr/laravel:0.1.0-alpha1
 لتثبيت [الإصدار التجريبي لمكتبة Node.js](libraries/node/README.md) من [npm](https://www.npmjs.com/package/@maestr/checkout/v/0.1.0-preview.1)، استخدم Node.js 22 أو أحدث وشغّل الأمر التالي في مجلد مشروعك.
 
 ```sh
-npm install @maestr/checkout@0.1.0-preview.1
+npm install @maestr/checkout
 ```
 
 كل ما في المستودع متاح بموجب [رخصة MIT](LICENSE). وتبقى شيفرة منصة Maestr خاصة.

@@ -1,9 +1,9 @@
 # InstaPay by Maestr for Node.js
 
-Use Node.js 22 or later with ES modules. Install the [npm preview](https://www.npmjs.com/package/@maestr/checkout/v/0.1.0-preview.1) in your server project using the exact version below.
+Use Node.js 22 or later with ES modules. Install the [npm preview](https://www.npmjs.com/package/@maestr/checkout/v/0.1.0-preview.1) in your server project.
 
 ```sh
-npm install @maestr/checkout@0.1.0-preview.1
+npm install @maestr/checkout
 ```
 
 If you use TypeScript, install the `@types/node` version that matches your runtime.
@@ -24,10 +24,10 @@ Errors include `code`, optional HTTP `status` and a `retryable` flag. If creatio
 
 ## تثبيت مكتبة Node.js
 
-استخدم Node.js 22 أو أحدث مع وحدات ES. لتثبيت الإصدار التجريبي من npm، شغّل الأمر التالي في مجلد مشروع الخادم مع تحديد رقم الإصدار.
+استخدم Node.js 22 أو أحدث مع وحدات ES. لتثبيت الإصدار التجريبي من npm، شغّل الأمر التالي في مجلد مشروع الخادم.
 
 ```sh
-npm install @maestr/checkout@0.1.0-preview.1
+npm install @maestr/checkout
 ```
 
 إذا كنت تستخدم TypeScript، فثبّت الإصدار المناسب من `@types/node` لإصدار Node.js لديك. استخدم بيانات مساحة العمل التجريبية في المثال أعلاه، واحتفظ بمفتاح واجهة البرمجة على الخادم. لا تعتبر عودة العميل إلى المتجر تأكيدًا للدفع. تحقّق من توقيع الإشعار وطابق بيانات الدفع مع الطلب قبل تنفيذه.
