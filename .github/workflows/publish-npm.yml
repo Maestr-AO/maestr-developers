@@ -1,0 +1,81 @@
+name: Stage the Node.js preview for npm review
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact preview version from libraries/node/package.json
+        type: string
+        required: true
+      sha256:
+        description: SHA-256 of the locally tested npm tarball
+        type: string
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: checkout-npm-stage
+  cancel-in-progress: false
+
+jobs:
+  require-reviewer:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'Maestr-AO/maestr-developers' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    steps:
+      - name: Require the existing npm environment and reviewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/environments/npm"
+          gh api "$api" | jq -e '
+            .can_admins_bypass == false and
+            .deployment_branch_policy.custom_branch_policies and
+            any(.protection_rules[]; .type == "required_reviewers" and .prevent_self_review and
+              (.reviewers | length == 1) and .reviewers[0].type == "User" and
+              .reviewers[0].reviewer.id == 252498827 and .reviewers[0].reviewer.login == "abdolama")'
+          gh api "$api/deployment-branch-policies" | jq -e '
+            .total_count == 1 and .branch_policies[0].type == "branch" and
+            .branch_policies[0].name == "main"'
+
+  stage:
+    needs: require-reviewer
+    runs-on: ubuntu-latest
+    environment: npm
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26.15.1"
+          package-manager-cache: false
+      - name: Match the locally tested archive and stage for the npm maintainer
+        working-directory: libraries/node
+        env:
+          REVIEWED_VERSION: ${{ inputs.version }}
+          REVIEWED_SHA: ${{ inputs.sha256 }}
+          NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
+        run: |
+          set -euo pipefail
+          [[ "$REVIEWED_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+-preview\.[0-9]+$ ]] || exit 1
+          [[ "$REVIEWED_SHA" =~ ^[0-9a-f]{64}$ ]] || exit 1
+          jq -e --arg version "$REVIEWED_VERSION" '
+            .name == "@maestr/checkout" and .version == $version and
+            .private != true and .publishConfig == {"access":"public","tag":"preview"} and
+            .repository.url == "git+https://github.com/Maestr-AO/maestr-developers.git"
+          ' package.json
+          # Match a normal checkout even when a local umask differs.
+          chmod 0644 LICENSE README.md index.js index.d.ts package.json
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP"
+          archive="$RUNNER_TEMP/maestr-checkout-$REVIEWED_VERSION.tgz"
+          printf '%s  %s\n' "$REVIEWED_SHA" "$archive" | sha256sum --check -
+          npm stage publish "$archive" --ignore-scripts --access public --tag preview
