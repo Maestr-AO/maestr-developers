@@ -52,7 +52,7 @@ Check availability before creating a payment. The buyer’s total includes any p
 
 ## Merchant API
 
-The [OpenAPI 3.1 document](api/openapi.json) is an unmodified copy of the [public definition](https://pay.maestr.com/openapi.json) checked on 22 December 2026. It contains 44 paths and 53 operations. The API origin is `https://pay.maestr.com`. Merchant requests use `X-API-Key`. Always keep the key on your server. The examples cover one-time InstaPay payments. The API definition covers additional operations.
+The [OpenAPI 3.1 document](api/openapi.json) covers 41 paths and 49 operations for general merchant integrations. This snapshot is based on the [API definition](https://pay.maestr.com/openapi.json) from 22 December 2026 and was updated on 29 December 2026 to exclude withdrawn operations and merchant-specific fields. The API origin is `https://pay.maestr.com`. Merchant requests use `X-API-Key`. Always keep the key on your server. The examples cover one-time InstaPay payments. The API definition covers additional operations.
 
 See [the local checks](tests/README.md) and [changes](CHANGELOG.md).
 

@@ -433,17 +433,6 @@
             ],
             "title": "Deposit Account"
           },
-          "faculty_code": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Faculty Code"
-          },
           "issued_at": {
             "format": "date-time",
             "title": "Issued At",
@@ -477,17 +466,6 @@
             "title": "Reference Code",
             "type": "string"
           },
-          "semester_code": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Semester Code"
-          },
           "status": {
             "enum": [
               "issued",
@@ -499,39 +477,6 @@
             ],
             "title": "Status",
             "type": "string"
-          },
-          "student_code": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Student Code"
-          },
-          "student_id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Student Id"
-          },
-          "year_code": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Year Code"
           }
         },
         "required": [
@@ -760,19 +705,12 @@
             ]
           },
           "instapay_flow": {
-            "default": "student",
             "enum": [
-              "student",
               "phone",
               "sandbox"
             ],
             "title": "Instapay Flow",
             "type": "string"
-          },
-          "instapay_student_flow": {
-            "default": false,
-            "title": "Instapay Student Flow",
-            "type": "boolean"
           },
           "locale": {
             "enum": [
@@ -1357,14 +1295,6 @@
             ],
             "title": "Status",
             "type": "string"
-          },
-          "student_id": {
-            "title": "Student Id",
-            "type": "string"
-          },
-          "student_name": {
-            "title": "Student Name",
-            "type": "string"
           }
         },
         "required": [
@@ -1376,8 +1306,6 @@
           "status",
           "reason",
           "created_at",
-          "student_id",
-          "student_name",
           "order_reference",
           "payment_reference"
         ],
@@ -4270,415 +4198,6 @@
         "title": "PaymentMethodRead",
         "type": "object"
       },
-      "PayoutCreate": {
-        "properties": {
-          "amount": {
-            "exclusiveMinimum": 0.0,
-            "maximum": 100000000000.0,
-            "title": "Amount",
-            "type": "integer"
-          },
-          "beneficiary": {
-            "$ref": "#/components/schemas/PayoutParty"
-          },
-          "currency": {
-            "default": "EGP",
-            "maxLength": 3,
-            "minLength": 3,
-            "title": "Currency",
-            "type": "string"
-          },
-          "destination": {
-            "$ref": "#/components/schemas/PayoutDestination"
-          },
-          "merchant_reference": {
-            "maxLength": 160,
-            "minLength": 3,
-            "title": "Merchant Reference",
-            "type": "string"
-          },
-          "metadata": {
-            "additionalProperties": true,
-            "title": "Metadata",
-            "type": "object"
-          },
-          "originator": {
-            "$ref": "#/components/schemas/PayoutParty"
-          },
-          "purpose": {
-            "maxLength": 240,
-            "minLength": 3,
-            "title": "Purpose",
-            "type": "string"
-          }
-        },
-        "required": [
-          "merchant_reference",
-          "amount",
-          "purpose",
-          "originator",
-          "beneficiary",
-          "destination"
-        ],
-        "title": "PayoutCreate",
-        "type": "object"
-      },
-      "PayoutDestination": {
-        "properties": {
-          "account_number": {
-            "anyOf": [
-              {
-                "maxLength": 80,
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Account Number"
-          },
-          "bank_code": {
-            "anyOf": [
-              {
-                "maxLength": 40,
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Bank Code"
-          },
-          "iban": {
-            "anyOf": [
-              {
-                "maxLength": 80,
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Iban"
-          },
-          "instapay_address": {
-            "anyOf": [
-              {
-                "maxLength": 160,
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Instapay Address"
-          },
-          "pickup_location_code": {
-            "anyOf": [
-              {
-                "maxLength": 80,
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Pickup Location Code"
-          },
-          "type": {
-            "enum": [
-              "bank_account",
-              "wallet",
-              "instapay",
-              "cash_pickup"
-            ],
-            "title": "Type",
-            "type": "string"
-          },
-          "wallet_number": {
-            "anyOf": [
-              {
-                "maxLength": 32,
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Wallet Number"
-          }
-        },
-        "required": [
-          "type"
-        ],
-        "title": "PayoutDestination",
-        "type": "object"
-      },
-      "PayoutList": {
-        "properties": {
-          "items": {
-            "items": {
-              "$ref": "#/components/schemas/PayoutRead"
-            },
-            "title": "Items",
-            "type": "array"
-          },
-          "limit": {
-            "default": 50,
-            "title": "Limit",
-            "type": "integer"
-          },
-          "offset": {
-            "default": 0,
-            "title": "Offset",
-            "type": "integer"
-          },
-          "total": {
-            "default": 0,
-            "title": "Total",
-            "type": "integer"
-          }
-        },
-        "required": [
-          "items"
-        ],
-        "title": "PayoutList",
-        "type": "object"
-      },
-      "PayoutParty": {
-        "properties": {
-          "country": {
-            "default": "EG",
-            "maxLength": 2,
-            "minLength": 2,
-            "title": "Country",
-            "type": "string"
-          },
-          "email": {
-            "anyOf": [
-              {
-                "maxLength": 254,
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Email"
-          },
-          "name": {
-            "maxLength": 160,
-            "minLength": 2,
-            "title": "Name",
-            "type": "string"
-          },
-          "phone": {
-            "anyOf": [
-              {
-                "maxLength": 32,
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Phone"
-          },
-          "reference": {
-            "anyOf": [
-              {
-                "maxLength": 160,
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Reference"
-          }
-        },
-        "required": [
-          "name"
-        ],
-        "title": "PayoutParty",
-        "type": "object"
-      },
-      "PayoutRead": {
-        "properties": {
-          "amount": {
-            "title": "Amount",
-            "type": "integer"
-          },
-          "beneficiary": {
-            "$ref": "#/components/schemas/PayoutParty"
-          },
-          "completed_at": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Completed At"
-          },
-          "created_at": {
-            "format": "date-time",
-            "title": "Created At",
-            "type": "string"
-          },
-          "currency": {
-            "title": "Currency",
-            "type": "string"
-          },
-          "destination_summary": {
-            "title": "Destination Summary",
-            "type": "string"
-          },
-          "destination_type": {
-            "enum": [
-              "bank_account",
-              "wallet",
-              "instapay",
-              "cash_pickup"
-            ],
-            "title": "Destination Type",
-            "type": "string"
-          },
-          "execution_mode": {
-            "const": "simulated",
-            "default": "simulated",
-            "title": "Execution Mode",
-            "type": "string"
-          },
-          "failure_code": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Failure Code"
-          },
-          "failure_message": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Failure Message"
-          },
-          "id": {
-            "title": "Id",
-            "type": "string"
-          },
-          "merchant_reference": {
-            "title": "Merchant Reference",
-            "type": "string"
-          },
-          "metadata": {
-            "additionalProperties": true,
-            "title": "Metadata",
-            "type": "object"
-          },
-          "originator": {
-            "$ref": "#/components/schemas/PayoutParty"
-          },
-          "payment_environment": {
-            "default": "test",
-            "enum": [
-              "test",
-              "live"
-            ],
-            "title": "Payment Environment",
-            "type": "string"
-          },
-          "payout_reference": {
-            "pattern": "^MPO-\\d{8}-[0-9A-F]{12}$",
-            "title": "Payout Reference",
-            "type": "string"
-          },
-          "purpose": {
-            "title": "Purpose",
-            "type": "string"
-          },
-          "status": {
-            "enum": [
-              "accepted",
-              "processing",
-              "succeeded",
-              "failed"
-            ],
-            "title": "Status",
-            "type": "string"
-          },
-          "updated_at": {
-            "format": "date-time",
-            "title": "Updated At",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "payout_reference",
-          "merchant_reference",
-          "amount",
-          "currency",
-          "purpose",
-          "status",
-          "originator",
-          "beneficiary",
-          "destination_type",
-          "destination_summary",
-          "created_at",
-          "updated_at"
-        ],
-        "title": "PayoutRead",
-        "type": "object"
-      },
-      "PayoutTestTransition": {
-        "properties": {
-          "failure_code": {
-            "anyOf": [
-              {
-                "enum": [
-                  "invalid_destination",
-                  "beneficiary_not_found",
-                  "destination_unavailable",
-                  "compliance_rejected",
-                  "execution_timeout"
-                ],
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Failure Code"
-          },
-          "status": {
-            "enum": [
-              "processing",
-              "succeeded",
-              "failed"
-            ],
-            "title": "Status",
-            "type": "string"
-          }
-        },
-        "required": [
-          "status"
-        ],
-        "title": "PayoutTestTransition",
-        "type": "object"
-      },
       "PublicPaymentLinkRead": {
         "properties": {
           "amount": {
@@ -5054,7 +4573,6 @@
             "anyOf": [
               {
                 "enum": [
-                  "student_id",
                   "email",
                   "phone",
                   "name",
@@ -6395,17 +5913,6 @@
             ],
             "title": "Payment Intent Id"
           },
-          "payout_id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Payout Id"
-          },
           "processed_at": {
             "anyOf": [
               {
@@ -7215,7 +6722,6 @@
               "anyOf": [
                 {
                   "enum": [
-                    "student_id",
                     "email",
                     "phone",
                     "name",
@@ -7889,7 +7395,6 @@
               "anyOf": [
                 {
                   "enum": [
-                    "student_id",
                     "email",
                     "phone",
                     "name",
@@ -9044,7 +8549,7 @@
     },
     "/api/v1/payment-methods/instapay/availability": {
       "post": {
-        "description": "Server-side, authenticated read-only preflight for general merchant checkout. Send the authorized order principal in piastres. The response adds configured customer-paid fees, preserves two-decimal EGP precision without whole-pound rounding, checks merchant enablement and amount limits; InstaPay is available around the clock. The availability snapshot expires after 60 seconds. No payment, OTP or reservation is created. Recheck on cart changes and before checkout. Hosted checkout validates again; a snapshot never guarantees bank/provider readiness or confirms payment. MTI's student flow is excluded.",
+        "description": "Server-side, authenticated read-only preflight for general merchant checkout. Send the authorized order principal in piastres. The response adds configured customer-paid fees, preserves two-decimal EGP precision without whole-pound rounding, checks merchant enablement and amount limits; InstaPay is available around the clock. The availability snapshot expires after 60 seconds. No payment, OTP or reservation is created. Recheck on cart changes and before checkout. Hosted checkout validates again; a snapshot never guarantees bank/provider readiness or confirms payment.",
         "operationId": "instapay_cart_availability_api_v1_payment_methods_instapay_availability_post",
         "parameters": [
           {
@@ -9097,268 +8602,6 @@
           }
         },
         "summary": "Check InstaPay availability for the current cart"
-      }
-    },
-    "/api/v1/payouts": {
-      "get": {
-        "operationId": "list_payouts_route_api_v1_payouts_get",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "limit",
-            "required": false,
-            "schema": {
-              "default": 50,
-              "maximum": 200,
-              "minimum": 1,
-              "title": "Limit",
-              "type": "integer"
-            }
-          },
-          {
-            "in": "query",
-            "name": "offset",
-            "required": false,
-            "schema": {
-              "default": 0,
-              "minimum": 0,
-              "title": "Offset",
-              "type": "integer"
-            }
-          },
-          {
-            "in": "query",
-            "name": "status_filter",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "enum": [
-                    "accepted",
-                    "processing",
-                    "succeeded",
-                    "failed"
-                  ],
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Status Filter"
-            }
-          },
-          {
-            "in": "query",
-            "name": "q",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "maxLength": 240,
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Q"
-            }
-          },
-          {
-            "in": "query",
-            "name": "created_from",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "format": "date-time",
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Created From"
-            }
-          },
-          {
-            "in": "query",
-            "name": "created_to",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "format": "date-time",
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Created To"
-            }
-          },
-          {
-            "in": "header",
-            "name": "X-API-Key",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "X-Api-Key"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PayoutList"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "summary": "List Payouts Route"
-      },
-      "post": {
-        "operationId": "create_payout_route_api_v1_payouts_post",
-        "parameters": [
-          {
-            "in": "header",
-            "name": "Idempotency-Key",
-            "required": true,
-            "schema": {
-              "maxLength": 160,
-              "minLength": 8,
-              "title": "Idempotency-Key",
-              "type": "string"
-            }
-          },
-          {
-            "in": "header",
-            "name": "X-API-Key",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "X-Api-Key"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PayoutCreate"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "202": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PayoutRead"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "summary": "Create Payout Route"
-      }
-    },
-    "/api/v1/payouts/{payout_id}": {
-      "get": {
-        "operationId": "get_payout_route_api_v1_payouts__payout_id__get",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "payout_id",
-            "required": true,
-            "schema": {
-              "title": "Payout Id",
-              "type": "string"
-            }
-          },
-          {
-            "in": "header",
-            "name": "X-API-Key",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "X-Api-Key"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PayoutRead"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "summary": "Get Payout Route"
       }
     },
     "/api/v1/public/bank-reference-payments/{reference_code}": {
@@ -9962,71 +9205,6 @@
           }
         },
         "summary": "List Refunds Route"
-      }
-    },
-    "/api/v1/test/payouts/{payout_id}/simulate": {
-      "post": {
-        "operationId": "simulate_payout_route_api_v1_test_payouts__payout_id__simulate_post",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "payout_id",
-            "required": true,
-            "schema": {
-              "title": "Payout Id",
-              "type": "string"
-            }
-          },
-          {
-            "in": "header",
-            "name": "X-API-Key",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "X-Api-Key"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PayoutTestTransition"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PayoutRead"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "summary": "Simulate Payout Route"
       }
     },
     "/api/v1/wallet-verification": {
