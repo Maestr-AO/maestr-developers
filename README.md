@@ -2,6 +2,39 @@
 
 Use **InstaPay by Maestr** to take one-time payments in Egyptian pounds. Start with a [Postman checkout](postman/README.md), integrate a [server example](samples/README.md) and [confirm an order](docs/confirmation.md) after a signed webhook.
 
+## About Maestr
+
+**Maestr is a licensed Egyptian payment company. It gives businesses one integration to the ways Egypt pays.**
+
+Maestr is licensed by the Central Bank of Egypt as a payment service provider, a payment facilitator and a technical payment aggregator. It has been in licensed operation since 2021. Its clients include Jumia, valU, Aman and MTI University.
+
+### What Maestr connects
+
+- Cards: Visa, Mastercard and Meeza
+- InstaPay by Maestr
+- Meeza digital wallets
+- Instalments from licensed consumer finance providers
+
+Maestr connects, routes, processes and reports. Regulated third parties provide any financing.
+
+### InstaPay by Maestr
+
+InstaPay by Maestr has taken payments for businesses since September 2026. The customer sees the exact amount and pays in the InstaPay app, from any account in Egypt connected through InstaPay. Maestr matches the transfer to its order against the bank record, then confirms it to your system. One transfer can be up to EGP 70,000, including any fee the payer bears. There is no setup fee and no monthly fee.
+
+You can start with a payment link, a hosted checkout in English and Arabic, or the API. The code in these repositories covers one-time InstaPay payments.
+
+### Security and registration
+
+Maestr holds a PCI DSS v4.0.1 certificate of compliance as a service provider, issued by SISA on 30 October 2026 and valid until 29 October 2027. Maestr is the trading name of Jumia Electronic Payment Services, commercial registration 159570, New Cairo, Egypt.
+
+### A note on names
+
+InstaPay is the app of Egypt’s Instant Payment Network, operated by the Egyptian Banks Company and supervised by the Central Bank of Egypt. InstaPay by Maestr is the acceptance service Maestr provides to businesses on that network. Maestr is a separate company and does not speak for InstaPay.
+
+[Website](https://maestr.com/) · [Create an account](https://pay.maestr.com/signup) · [Developer pages](https://maestr.com/developers/) · [Pricing](https://maestr.com/pricing/) · [support@maestr.com](mailto:support@maestr.com)
+
+## Install
+
 Install the [Python preview](https://pypi.org/project/maestr/0.1.0a1/) from PyPI in a virtual environment.
 
 ```sh
@@ -50,6 +83,14 @@ Check availability before creating a payment. The buyer’s total includes any p
 
 [Product overview](https://www.maestr.com/instapay/) · [Developer guide](https://www.maestr.com/developers/instapay-api/) · [Account support](mailto:support@maestr.com)
 
+## Open the checkout
+
+To open the checkout, send the buyer to the `checkout_url`. For live InstaPay orders on your website, use the Pay button from the [InstaPay guide](https://pay.maestr.com/docs/instapay#instapay-pay-button). On an iPhone, in Chrome, Firefox, Edge or Opera, the button opens the checkout in Safari. In other browsers it works as an ordinary link. In test mode, use the ordinary link.
+
+## Go live
+
+Testing is open to everyone. Live payments need Maestr’s review of your documents, then activation by Maestr. Individuals without a commercial register can apply, for InstaPay only.
+
 ## Merchant API
 
 The [OpenAPI 3.1 document](api/openapi.json) covers 41 paths and 49 operations for general merchant integrations. This snapshot is based on the [API definition](https://pay.maestr.com/openapi.json) from 22 December 2026 and was updated on 29 December 2026 to exclude withdrawn operations and merchant-specific fields. The API origin is `https://pay.maestr.com`. Merchant requests use `X-API-Key`. Always keep the key on your server. The examples cover one-time InstaPay payments. The API definition covers additional operations.
@@ -65,6 +106,39 @@ Open an issue in this repository for a reproducible problem with the examples. F
 # مطورو Maestr
 
 استخدم خدمة **إنستاباي من Maestr** لقبول المدفوعات بالجنيه المصري. ابدأ [بتجربة عملية دفع في Postman](postman/README.md)، ثم اختر [مثالًا يناسب خادمك](samples/README.md). [أكّد الطلب](docs/confirmation.md) بعد التحقق من توقيع الإشعار ومطابقة بيانات الدفع مع الطلب. عودة العميل إلى المتجر وحدها لا تؤكد الدفع.
+
+## من هي Maestr
+
+**‏Maestr شركة مدفوعات مصرية مرخّصة، تتيح للشركات ربطًا واحدًا بوسائل الدفع في مصر.**
+
+‏Maestr مرخّصة من البنك المركزي المصري كمقدم خدمات الدفع، وميسر عمليات الدفع، ومقدم الخدمات التكنولوجية للمدفوعات. وتعمل بترخيص منذ 2021. ومن عملائها جوميا وڤاليو وأمان وجامعة MTI.
+
+### وسائل الدفع التي تربطها Maestr
+
+- البطاقات: فيزا وماستركارد وميزة
+- إنستاباي من Maestr
+- محافظ ميزة الرقمية
+- التقسيط من شركات تمويل استهلاكي مرخّصة
+
+‏Maestr تربط وتوجّه وتعالج وتصدر التقارير. أما التمويل فتقدمه جهات مرخّصة أخرى.
+
+### إنستاباي من Maestr
+
+يقبل إنستاباي من Maestr المدفوعات للشركات منذ سبتمبر 2026. يرى العميل المبلغ المطلوب بالضبط ويدفع من تطبيق إنستاباي، من أي حساب في مصر متصل بإنستاباي. تطابق Maestr التحويل مع طلبه في سجل البنك، ثم تؤكده لنظامك. يصل التحويل الواحد إلى 70,000 جنيه، شاملة أي رسوم يتحملها الدافع. بلا رسوم تأسيس وبلا رسوم شهرية.
+
+يمكنك أن تبدأ برابط دفع، أو بصفحة دفع مستضافة بالعربية والإنجليزية، أو عبر API. ويغطي الكود في هذه المستودعات دفعات إنستاباي التي تُسدَّد مرة واحدة.
+
+### الأمان والتسجيل
+
+تحمل Maestr شهادة امتثال لمعيار PCI DSS v4.0.1 كمقدّم خدمة. أصدرتها SISA في 30 أكتوبر 2026، وتسري حتى 29 أكتوبر 2027. وMaestr هو الاسم التجاري لشركة جوميا لخدمات الدفع الالكتروني، سجل تجاري رقم 159570، القاهرة الجديدة، مصر.
+
+### توضيح للأسماء
+
+إنستاباي هو تطبيق شبكة المدفوعات اللحظية في مصر. تشغّل الشبكة والتطبيق شركة بنوك مصر تحت إشراف البنك المركزي المصري. أما إنستاباي من Maestr فهي خدمة القبول التي تقدمها Maestr للشركات على هذه الشبكة. وشركة Maestr مستقلة، ولا تتحدث باسم إنستاباي.
+
+[الموقع](https://maestr.com/ar/) · [أنشئ حسابًا](https://pay.maestr.com/signup?lang=ar) · [صفحات المطوّرين](https://maestr.com/ar/developers/) · [الأسعار](https://maestr.com/ar/pricing/) · [support@maestr.com](mailto:support@maestr.com)
+
+## ابدأ بتجربة
 
 [أنشئ حسابًا](https://pay.maestr.com/signup?lang=ar) باستخدام Google وأنشئ مساحة عمل تجريبية، أو اختر مساحة عمل تجريبية مفعّلًا فيها إنستاباي من Maestr. قبل إنشاء دفعة من متجرك، سجّل رابط استقبال الإشعارات عبر HTTPS وتحقّق من توقيع إشعار تجريبي. اختر النتيجة في محاكي الدفع من دون تحويل أي أموال.
 
@@ -93,6 +167,16 @@ composer require maestr/checkout:0.1.0-alpha1 maestr/laravel:0.1.0-alpha1
 ```sh
 npm install @maestr/checkout
 ```
+
+## افتح صفحة الدفع
+
+لفتح صفحة الدفع، وجّه العميل إلى الرابط `checkout_url`. وفي طلبات إنستاباي الفعلية على موقعك، استخدم زر الدفع من [دليل إنستاباي](https://pay.maestr.com/docs/instapay#instapay-pay-button). على iPhone، في متصفحات Chrome وFirefox وEdge وOpera، يفتح الزر صفحة الدفع في Safari. وفي المتصفحات الأخرى يعمل كرابط عادي. وفي بيئة الاختبار، استخدم الرابط العادي.
+
+## التشغيل الفعلي
+
+الاختبار متاح للجميع. أما المدفوعات الفعلية فتحتاج إلى مراجعة Maestr لمستنداتك ثم تفعيلها من Maestr. ويمكن للأفراد من دون سجل تجاري التقديم، لقبول إنستاباي فقط.
+
+## المساعدة والرخصة
 
 كل ما في المستودع متاح بموجب [رخصة MIT](LICENSE). وتبقى شيفرة منصة Maestr خاصة.
 
