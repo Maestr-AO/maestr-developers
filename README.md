@@ -81,6 +81,10 @@ Check availability before creating a payment. The buyer’s total includes any p
 | Laravel 12 or 13 | [Laravel provider](libraries/laravel/README.md) | [Request adapter](samples/laravel.php) |
 | Shell, cURL and jq | No SDK | [Test checkout](samples/curl/test-checkout.sh) |
 
+### Odoo
+
+If your store runs on Odoo, install the [Maestr module from Odoo Apps](https://apps.odoo.com/apps/modules/20.0/payment_maestr) instead of writing an integration. It adds InstaPay by Maestr to Odoo 18, 19 and 20 on your own server. Odoo Online does not support it. The [Odoo guide](https://maestr.com/integrations/odoo/) covers setup and testing.
+
 [Product overview](https://www.maestr.com/instapay/) · [Developer guide](https://www.maestr.com/developers/instapay-api/) · [Account support](mailto:support@maestr.com)
 
 ## Open the checkout
@@ -138,9 +142,7 @@ Open an issue in this repository for a reproducible problem with the examples. F
 
 [الموقع](https://maestr.com/ar/) · [أنشئ حسابًا](https://pay.maestr.com/signup?lang=ar) · [صفحات المطوّرين](https://maestr.com/ar/developers/) · [الأسعار](https://maestr.com/ar/pricing/) · [support@maestr.com](mailto:support@maestr.com)
 
-## ابدأ بتجربة
-
-[أنشئ حسابًا](https://pay.maestr.com/signup?lang=ar) باستخدام Google وأنشئ مساحة عمل تجريبية، أو اختر مساحة عمل تجريبية مفعّلًا فيها إنستاباي من Maestr. قبل إنشاء دفعة من متجرك، سجّل رابط استقبال الإشعارات عبر HTTPS وتحقّق من توقيع إشعار تجريبي. اختر النتيجة في محاكي الدفع من دون تحويل أي أموال.
+## التثبيت
 
 لتثبيت [الإصدار التجريبي لمكتبة Python](https://pypi.org/project/maestr/0.1.0a1/) من PyPI، شغّل الأمر التالي في بيئة افتراضية.
 
@@ -168,6 +170,30 @@ composer require maestr/checkout:0.1.0-alpha1 maestr/laravel:0.1.0-alpha1
 npm install @maestr/checkout
 ```
 
+## ابدأ بعملية شراء تجريبية
+
+1. [أنشئ حسابًا](https://pay.maestr.com/signup?lang=ar) باستخدام Google وأنشئ مساحة عمل تجريبية، أو اختر مساحة عمل تجريبية مفعّلًا فيها إنستاباي من Maestr. استخدم متجرًا منفصلًا للاختبار، واجعل البريد والتوصيل والتذاكر والمحاسبة فيه على وضع الاختبار.
+2. اختر [Postman](postman/README.md) أو [مثالًا للخادم](samples/README.md). تستخدم أمثلة Postman وcURL مبلغ **125.35 جنيه**، أي **12,535 قرشًا**. وفي الربط على خادمك، اقرأ السعر من قاعدة بيانات الطلبات.
+3. لربط متجرك، سجّل رابطًا عامًا عبر HTTPS لاستقبال الإشعارات في صفحة إشعارات الويب قبل إنشاء الدفعة. احتفظ بسر التوقيع منفصلًا عن مفتاح API. أرسل إشعارًا تجريبيًا وتحقّق من توقيعه. ويمكن لأمثلة Postman وcURL اختبار الـ API من دون هذا الرابط.
+4. أنشئ الدفعة واحفظ معرّفها ومرجعها مع الطلب قبل توجيه العميل. تعامل مع رابط صفحة الدفع كرمز سري. اختر النتيجة في محاكي الدفع، ولا تحوّل أي أموال أثناء هذه التجارب.
+5. لا تؤكد الطلب إلا بعد التحقق من [إشعار الدفع](docs/confirmation.md) ومطابقة الدفعة مع طلبك. عودة العميل إلى المتجر تعرض الحالة الحالية فقط.
+
+تحقّق من إتاحة الدفع قبل إنشاء الدفعة. يشمل إجمالي ما يدفعه العميل أي رسوم معالجة، ويجب ألا يتجاوز حد التحويل الحالي. ولتأكيد الطلب، قارن مبلغه الأصلي وعملته بالإشعار الموقّع وباستعلام جديد عن الدفعة. راجع [كيف تؤكد الطلب مرة واحدة](docs/confirmation.md).
+
+| الخادم | المكتبة | المثال |
+| --- | --- | --- |
+| Node.js 22 أو أحدث وTypeScript | [مكتبة Node](libraries/node/README.md) | [الدفع والتأكيد](samples/node.mjs) |
+| Python 3.10 أو أحدث | [مكتبة Python](libraries/python/README.md) | [الدفع والتأكيد](samples/python_example.py) |
+| PHP 8.2 أو أحدث مع cURL | [مكتبة PHP](libraries/php/README.md) | [الدفع والتأكيد](samples/php.php) |
+| Laravel 12 أو 13 | [مزوّد Laravel](libraries/laravel/README.md) | [معالجة الطلبات](samples/laravel.php) |
+| Shell وcURL وjq | من دون مكتبة | [دفعة تجريبية](samples/curl/test-checkout.sh) |
+
+### متاجر Odoo
+
+إذا كان متجرك يعمل على Odoo، فثبّت [إضافة Maestr من Odoo Apps](https://apps.odoo.com/apps/modules/20.0/payment_maestr) بدلًا من كتابة الربط بنفسك. تضيف إنستاباي من Maestr إلى Odoo 18 و19 و20 على خادمك الخاص. ولا يدعم Odoo Online هذه الإضافة. يشرح [دليل Odoo](https://maestr.com/ar/integrations/odoo/) الإعداد والاختبار.
+
+[نظرة على الخدمة](https://maestr.com/ar/instapay/) · [دليل المطوّرين](https://maestr.com/ar/developers/instapay-api/) · [دعم الحسابات](mailto:support@maestr.com)
+
 ## افتح صفحة الدفع
 
 لفتح صفحة الدفع، وجّه العميل إلى الرابط `checkout_url`. وفي طلبات إنستاباي الفعلية على موقعك، استخدم زر الدفع من [دليل إنستاباي](https://pay.maestr.com/docs/instapay#instapay-pay-button). على iPhone، في متصفحات Chrome وFirefox وEdge وOpera، يفتح الزر صفحة الدفع في Safari. وفي المتصفحات الأخرى يعمل كرابط عادي. وفي بيئة الاختبار، استخدم الرابط العادي.
@@ -175,6 +201,12 @@ npm install @maestr/checkout
 ## التشغيل الفعلي
 
 الاختبار متاح للجميع. أما المدفوعات الفعلية فتحتاج إلى مراجعة Maestr لمستنداتك ثم تفعيلها من Maestr. ويمكن للأفراد من دون سجل تجاري التقديم، لقبول إنستاباي فقط.
+
+## واجهة برمجة التجار
+
+يغطي [ملف OpenAPI 3.1](api/openapi.json) عدد 41 مسارًا و49 عملية للربط العام مع التجار. تستند هذه النسخة إلى [تعريف الـ API](https://pay.maestr.com/openapi.json) بتاريخ 22 ديسمبر 2026، وحُدّثت في 29 ديسمبر 2026 لاستبعاد العمليات المسحوبة والحقول الخاصة بتجار بعينهم. عنوان الـ API هو `https://pay.maestr.com`، وتستخدم طلبات التجار `X-API-Key`. احتفظ بالمفتاح على خادمك دائمًا. تغطي الأمثلة دفعات إنستاباي التي تُسدَّد مرة واحدة، ويغطي تعريف الـ API عمليات أخرى.
+
+راجع [الاختبارات المحلية](tests/README.md) و[التغييرات](CHANGELOG.md).
 
 ## المساعدة والرخصة
 
