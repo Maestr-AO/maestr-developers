@@ -1,6 +1,6 @@
 {
   "name": "@maestr/checkout",
-  "version": "0.1.0-preview.1",
+  "version": "0.1.0-preview.2",
   "description": "Server-side hosted checkout and verified notifications for InstaPay by Maestr",
   "author": "Maestr <support@maestr.com>",
   "homepage": "https://www.maestr.com/",
