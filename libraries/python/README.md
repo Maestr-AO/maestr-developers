@@ -3,7 +3,7 @@
 This preview supports Python 3.10 and later with no runtime dependencies. Install the [preview from PyPI](https://pypi.org/project/maestr/) in a virtual environment.
 
 ```sh
-python -m pip install maestr==0.1.0a1
+python -m pip install maestr==0.1.0a2
 ```
 
 The package name is `maestr` and the Python import is `maestr_checkout`.

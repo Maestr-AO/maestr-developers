@@ -1,6 +1,6 @@
 # InstaPay by Maestr for Node.js
 
-Use Node.js 22 or later with ES modules. Install the [npm preview](https://www.npmjs.com/package/@maestr/checkout/v/0.1.0-preview.1) in your server project.
+Use Node.js 22 or later with ES modules. Install the [npm preview](https://www.npmjs.com/package/@maestr/checkout/v/0.1.0-preview.2) in your server project.
 
 ```sh
 npm install @maestr/checkout
