@@ -35,10 +35,10 @@ InstaPay is the app of Egypt’s Instant Payment Network, operated by the Egypti
 
 ## Install
 
-Install the [Python preview](https://pypi.org/project/maestr/0.1.0a1/) from PyPI in a virtual environment.
+Install the [Python preview](https://pypi.org/project/maestr/0.1.0a2/) from PyPI in a virtual environment.
 
 ```sh
-python -m pip install maestr==0.1.0a1
+python -m pip install maestr==0.1.0a2
 ```
 
 Import it as `maestr_checkout`.
@@ -55,7 +55,7 @@ composer require maestr/checkout:0.1.0-alpha1
 composer require maestr/checkout:0.1.0-alpha1 maestr/laravel:0.1.0-alpha1
 ```
 
-[Node.js 22+](libraries/node/README.md) · [npm preview](https://www.npmjs.com/package/@maestr/checkout/v/0.1.0-preview.1)
+[Node.js 22+](libraries/node/README.md) · [npm preview](https://www.npmjs.com/package/@maestr/checkout/v/0.1.0-preview.2)
 
 ```sh
 npm install @maestr/checkout
@@ -144,10 +144,10 @@ Open an issue in this repository for a reproducible problem with the examples. F
 
 ## التثبيت
 
-لتثبيت [الإصدار التجريبي لمكتبة Python](https://pypi.org/project/maestr/0.1.0a1/) من PyPI، شغّل الأمر التالي في بيئة افتراضية.
+لتثبيت [الإصدار التجريبي لمكتبة Python](https://pypi.org/project/maestr/0.1.0a2/) من PyPI، شغّل الأمر التالي في بيئة افتراضية.
 
 ```sh
-python -m pip install maestr==0.1.0a1
+python -m pip install maestr==0.1.0a2
 ```
 
 استخدم الاسم `maestr_checkout` عند استيراد المكتبة.
@@ -164,7 +164,7 @@ composer require maestr/checkout:0.1.0-alpha1
 composer require maestr/checkout:0.1.0-alpha1 maestr/laravel:0.1.0-alpha1
 ```
 
-لتثبيت [الإصدار التجريبي لمكتبة Node.js](libraries/node/README.md) من [npm](https://www.npmjs.com/package/@maestr/checkout/v/0.1.0-preview.1)، استخدم Node.js 22 أو أحدث وشغّل الأمر التالي في مجلد مشروعك.
+لتثبيت [الإصدار التجريبي لمكتبة Node.js](libraries/node/README.md) من [npm](https://www.npmjs.com/package/@maestr/checkout/v/0.1.0-preview.2)، استخدم Node.js 22 أو أحدث وشغّل الأمر التالي في مجلد مشروعك.
 
 ```sh
 npm install @maestr/checkout

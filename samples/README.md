@@ -1,6 +1,6 @@
 # Run the server examples
 
-For Python, run `python -m pip install maestr==0.1.0a1` in a virtual environment. For other runtimes, follow the installation instructions in the corresponding library README. These small adapters accept an authorized order from your application. Only the cURL example runs a standalone test. Supply a test API key, the expected workspace ID and a separate webhook signing secret from your server’s secret manager. No example requires pasting a credential in a browser.
+For Python, run `python -m pip install maestr==0.1.0a2` in a virtual environment. For other runtimes, follow the installation instructions in the corresponding library README. These small adapters accept an authorized order from your application. Only the cURL example runs a standalone test. Supply a test API key, the expected workspace ID and a separate webhook signing secret from your server’s secret manager. No example requires pasting a credential in a browser.
 
 | Variable | Meaning |
 | --- | --- |
